@@ -1,0 +1,14 @@
+{
+  "name": "minute-counters-contracts",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "npm@11.19.1",
+  "scripts": {
+    "test:contracts": "node --test tests/contracts.test.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

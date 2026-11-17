@@ -1,6 +1,6 @@
 # Minute Counters
 
-Private reusable Rust aggregation framework for Gabriel Relvas projects. It groups completed operations into immutable UTC-minute deltas. It has no external dependencies, network calls, credentials, background threads or application-specific identities. The current version is a synchronous core; callers own scheduling, synchronization, serialization and transport.
+Private reusable Rust aggregation framework for Gabriel Relvas projects. It groups completed operations into immutable UTC-minute deltas. Its Rust core has no external dependencies, network calls, credentials, background threads or application-specific identities. The current version is a synchronous core; callers own scheduling, synchronization, serialization and transport. Development-only Node validators test the wire contract.
 
 ```rust
 use minute_counters::{Aggregator, Outcome};
@@ -25,6 +25,8 @@ The host supplies Unix seconds. An interval is `[start, end)`, aligned to a UTC 
 Use fixed templates such as `GET /files/{id}`. Never use raw URLs, query strings, names, message text, email, account IDs, IP addresses, credentials, trace IDs or arbitrary log text as operation labels. Validation bounds length/control characters; it is not a PII detector. A concurrent server should use a caller-owned `try_lock`, count rejected observations, capture time inside that lock, and export on a background task. A failed collector must not block user requests.
 
 ## Integration
+
+This repository is the primary source of the [versioned counter contract](contracts/counters/v1/README.md) for producers and the Vestigo receiver. Pin its schema, invariants and golden fixture by source revision. Run `npm ci --ignore-scripts` and `npm run test:contracts` to check structural and time conformance. Schema validation alone does not implement receiver authentication, quotas, deduplication or private-data removal.
 
 The Refugio adapter sends the deltas through Vestigo's existing `/v1/ingest/counters` contract and keeps exceptions in `/v1/ingest/events`. Counters have no individual INFO/WARN log payload. Resource context, process instance identity and HTTP authentication belong to the adapter. See [counter contract](docs/COUNTERS.md), [HTTP warning policy](docs/HTTP_POLICY.md) and the [structured logs proposal](docs/STRUCTURED_LOGS_PROPOSAL.md).
 

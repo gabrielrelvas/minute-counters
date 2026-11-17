@@ -1,5 +1,7 @@
 # Existing counter contract
 
+The authoritative definition is [canonical counter contract v1](../contracts/counters/v1/README.md), its JSON Schema and golden fixture. This page explains integration; it must not define a competing version.
+
 Status: implemented by the framework core and the existing Vestigo receiver. Contract checked against the local Vestigo `OperationCounter` model on November 17, 2026. This document does not add a receiver endpoint.
 
 `POST /v1/ingest/counters`, HTTPS, `Authorization: Bearer` with an application-scoped ingestion key. Native JSON envelope: `schema_version: "1"`, `items: [...]`, 1–100 items, at most 1 MiB per request. Source fields:

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "items": [
+    {
+      "service": "example-api",
+      "environment": "integration-validation",
+      "operation": "GET /files/{id}",
+      "version": "reference-v1",
+      "instance": "synthetic-reference-instance",
+      "interval_start": "2026-11-17T12:00:00+00:00",
+      "interval_end": "2026-11-17T12:01:00+00:00",
+      "succeeded": 2,
+      "failed": 1,
+      "warnings": 1
+    }
+  ]
+}

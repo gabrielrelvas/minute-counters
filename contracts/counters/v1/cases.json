@@ -1,0 +1,382 @@
+[
+  {
+    "name": "reference",
+    "valid": true,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00+00:00",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": 2,
+          "failed": 1,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "legacy-defaults",
+    "valid": true,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "interval_start": "2026-11-17T12:00:00+00:00",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": 2,
+          "failed": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "equivalent-offset",
+    "valid": true,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T09:00:00-03:00",
+          "interval_end": "2026-11-17T09:01:00-03:00",
+          "succeeded": 2,
+          "failed": 1,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "overlapping-warning",
+    "valid": true,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00+00:00",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": 0,
+          "failed": 0,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "unknown-version",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "2",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00+00:00",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": 2,
+          "failed": 1,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "private-field",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00+00:00",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": 2,
+          "failed": 1,
+          "warnings": 1,
+          "message": "synthetic-disallowed-field"
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative-count",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00+00:00",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": -1,
+          "failed": 1,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "fractional-count",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00+00:00",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": 2,
+          "failed": 1.5,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "boolean-count",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00+00:00",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": 2,
+          "failed": true,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "string-count",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00+00:00",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": 2,
+          "failed": "1",
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "count-overflow",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00+00:00",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": 2,
+          "failed": 1,
+          "warnings": 1000000001
+        }
+      ]
+    }
+  },
+  {
+    "name": "missing-timezone",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": 2,
+          "failed": 1,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "submillisecond-start",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00.0001Z",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": 2,
+          "failed": 1,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "submillisecond-end",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00+00:00",
+          "interval_end": "2026-11-17T12:01:00.0001Z",
+          "succeeded": 2,
+          "failed": 1,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "misaligned-minute",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:01Z",
+          "interval_end": "2026-11-17T12:01:00+00:00",
+          "succeeded": 2,
+          "failed": 1,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "nonminute-duration",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:00:00+00:00",
+          "interval_end": "2026-11-17T12:02:00Z",
+          "succeeded": 2,
+          "failed": 1,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "incomplete-minute",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": [
+        {
+          "service": "example-api",
+          "environment": "integration-validation",
+          "operation": "GET /files/{id}",
+          "version": "reference-v1",
+          "instance": "synthetic-reference-instance",
+          "interval_start": "2026-11-17T12:02:00Z",
+          "interval_end": "2026-11-17T12:03:00Z",
+          "succeeded": 2,
+          "failed": 1,
+          "warnings": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "empty-batch",
+    "valid": false,
+    "now": "2026-11-17T12:02:00Z",
+    "payload": {
+      "schema_version": "1",
+      "items": []
+    }
+  }
+]

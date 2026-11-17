@@ -2,24 +2,26 @@
 
 Status: design for alignment with Vestigo. No receiving endpoint, automatic producer, schema negotiation, log index or retention job is implemented by this framework. Do not send this payload to the exception endpoint. The current phase exports completed minute counters and existing exception events only. This proposal must be agreed with the receiver before activation.
 
+The [synthetic WARN example](structured-log.example.json) illustrates the native mapping. It is a proposal fixture, not a payload already supported by Vestigo. Trace/span fields are intentionally absent because a request support reference is not distributed tracing.
+
 ## Model and correlation
 
 Proposed native endpoint: `POST /v1/ingest/logs`, envelope `{ "schema_version": "1", "items": [...] }`. This is a native JSON mapping of OpenTelemetry LogRecord concepts, **not** OTLP/HTTP `/v1/logs`. If Vestigo instead implements standard OTLP, use its real `ExportLogsServiceRequest` model and standard success/partial-success responses; do not label the native envelope OTLP.
 
-| Field | Proposed native representation |
-| --- | --- |
-| event_id | Producer-generated UUID v4, stable across retries; application-scoped idempotency |
-| time_unix_nano | Decimal string of Unix nanoseconds when the event occurred; avoid JSON numeric precision loss |
-| observed_time_unix_nano | Decimal string at collection time, distinct from event occurrence; receiver records its own ingestion time |
-| severity_number / severity_text | Initial canonical values INFO=9, WARN=13, ERROR=17, FATAL=21; future finer ranges require agreement |
-| event_name | Fixed name from an agreed event catalog, e.g. `http.request.completed` or `worker.recovered` |
-| body | Fixed English template from that catalog, at most 256 UTF-8 bytes; no interpolation of arbitrary input |
-| resource | `service.name`, `service.version`, `service.instance.id`, `deployment.environment.name`; fixed technical context |
-| scope | Instrumentation name/version, e.g. `refugio.observability`, `0.1.0` |
-| trace_id | Optional 32 lowercase hexadecimal digits, nonzero; real trace identity only |
-| span_id | Optional 16 lowercase hexadecimal digits, nonzero; requires a real trace_id |
-| trace_flags | Optional integer 0–255 only with trace_id; preserve real context, never set sampled to imply trace export |
-| attributes | Allowlisted typed fields below; no free-form nested data |
+| Field                           | Proposed native representation                                                                                   |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| event_id                        | Producer-generated UUID v4, stable across retries; application-scoped idempotency                                |
+| time_unix_nano                  | Decimal string of Unix nanoseconds when the event occurred; avoid JSON numeric precision loss                    |
+| observed_time_unix_nano         | Decimal string at collection time, distinct from event occurrence; receiver records its own ingestion time       |
+| severity_number / severity_text | Initial canonical values INFO=9, WARN=13, ERROR=17, FATAL=21; future finer ranges require agreement              |
+| event_name                      | Fixed name from an agreed event catalog, e.g. `http.request.completed` or `worker.recovered`                     |
+| body                            | Fixed English template from that catalog, at most 256 UTF-8 bytes; no interpolation of arbitrary input           |
+| resource                        | `service.name`, `service.version`, `service.instance.id`, `deployment.environment.name`; fixed technical context |
+| scope                           | Instrumentation name/version, e.g. `refugio.observability`, `0.1.0`                                              |
+| trace_id                        | Optional 32 lowercase hexadecimal digits, nonzero; real trace identity only                                      |
+| span_id                         | Optional 16 lowercase hexadecimal digits, nonzero; requires a real trace_id                                      |
+| trace_flags                     | Optional integer 0–255 only with trace_id; preserve real context, never set sampled to imply trace export        |
+| attributes                      | Allowlisted typed fields below; no free-form nested data                                                         |
 
 Current Refugio support-reference UUIDs are not distributed trace IDs. Do not remove their hyphens or generate a fake span to suggest tracing exists. Until real tracing is instrumented, omit trace/span fields and optionally use `refugio.support_reference` for the existing API-generated UUID v4. Incoming request IDs, `traceparent` and baggage are untrusted: do not copy arbitrary header values or baggage into logs. Validate a real propagation context at a defined trust boundary before correlating it.
 

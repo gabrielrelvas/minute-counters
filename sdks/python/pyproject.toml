@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minute-counters"
+version = "0.1.0"
+description = "Bounded immutable UTC-minute operation counters"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Gabriel Relvas" }]
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: System :: Monitoring",
+]
+
+[project.urls]
+Source = "https://github.com/gabrielrelvas/minute-counters"
+Issues = "https://github.com/gabrielrelvas/minute-counters/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

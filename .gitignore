@@ -5,3 +5,12 @@
 *.key
 *.pem
 *.log
+**/__pycache__/
+**/*.pyc
+**/*.egg-info/
+**/bin/
+**/obj/
+**/build/
+/dist/
+/artifacts/
+.venv/

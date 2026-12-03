@@ -1,0 +1,69 @@
+# Test-only aggregation conformance. See docs/SDK_SEMANTICS.md.
+case	outcomes_and_warnings	256	1000000000
+record	GET /files/{id}	success	1	120	ok
+record	GET /files/{id}	failure	0	179	ok
+finalize	179	-
+finalize	180	GET /files/{id},120,180,1,1,1
+record	GET /files/{id}	success	0	120	finalized_minute
+finalize	180	-
+case	rollback	256	1000000000
+finalize	300	-
+finalize	120	-
+record	GET /ready	success	0	299	finalized_minute
+record	GET /ready	success	0	300	ok
+finalize	360	GET /ready,300,360,1,0,0
+case	capacity	2	10
+record	WORKER media	success	0	120	ok
+record	WORKER media	success	0	180	ok
+record	WORKER media	failure	0	240	capacity
+record	WORKER media	failure	0	180	ok
+pending	2
+finalize	240	WORKER media,120,180,1,0,0;WORKER media,180,240,1,1,0
+record	WORKER media	success	0	240	ok
+case	overflow_atomic	2	2
+record	GET /files/{id}	success	2	120	ok
+record	GET /files/{id}	failure	1	120	overflow
+record	GET /files/{id}	success	0	120	ok
+record	GET /files/{id}	success	0	120	overflow
+finalize	180	GET /files/{id},120,180,2,0,2
+case	invalid_input	256	1000000000
+record	<EMPTY>	success	0	120	invalid_operation
+record	<SPACES>	success	0	120	invalid_operation
+record	<LF>	success	0	120	invalid_operation
+record	<LONG_ASCII>	success	0	120	invalid_operation
+record	<UTF8_202>	success	0	120	invalid_operation
+record	GET /ready	success	0	-1	invalid_clock
+record	GET /ready	success	0	253402300799	invalid_clock
+record	GET /ready	success	0	253402300800	invalid_clock
+finalize	-1	error:invalid_clock
+pending	0
+case	utf8_boundary	256	1000000000
+record	<UTF8_200>	success	0	120	ok
+pending	1
+discard	1
+case	unicode_order	256	1000000000
+record	😀	success	0	120	ok
+record		success	0	120	ok
+record	POST /files	success	0	180	ok
+record	GET /files/{id}	success	0	120	ok
+finalize	180	GET /files/{id},120,180,1,0,0;,120,180,1,0,0;😀,120,180,1,0,0
+discard	1
+discard	0
+record	POST /files	success	0	120	finalized_minute
+case	epoch	256	1000000000
+record	GET /ready	success	0	0	ok
+record	GET /ready	failure	1	59	ok
+record	GET /ready	success	0	60	ok
+finalize	59	-
+finalize	60	GET /ready,0,60,1,1,1
+finalize	60	-
+finalize	120	GET /ready,60,120,1,0,0
+case	maximum_clock	256	1000000000
+record	GET /ready	success	0	253402300739	ok
+finalize	253402300799	GET /ready,253402300680,253402300740,1,0,0
+record	GET /ready	success	0	253402300740	invalid_clock
+case	count_ceiling	1	1000000000
+record	GET /ready	success	1000000000	120	ok
+record	GET /ready	failure	1	120	overflow
+record	GET /ready	failure	1000000001	180	overflow
+finalize	180	GET /ready,120,180,1,0,1000000000

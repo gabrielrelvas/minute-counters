@@ -14,6 +14,11 @@
 //! ```
 use std::{collections::BTreeMap, error::Error, fmt};
 
+mod timing;
+pub use timing::{
+    DurationSummary, TimedAggregator, TimedMinuteDelta, MAX_DURATION_US, MAX_TOTAL_US,
+};
+
 pub const DEFAULT_MAX_BUCKETS: usize = 256;
 pub const DEFAULT_MAX_COUNT: u64 = 1_000_000_000;
 /// Last Unix second representable by the year-9999 integration contract.

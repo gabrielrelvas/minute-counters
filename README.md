@@ -1,6 +1,53 @@
 # Minute Counters
 
-Private reusable Rust aggregation framework for Gabriel Relvas projects. It groups completed operations into immutable UTC-minute deltas. Its Rust core has no external dependencies, network calls, credentials, background threads or application-specific identities. The current version is a synchronous core; callers own scheduling, synchronization, serialization and transport. Development-only Node validators test the wire contract.
+**Operational signals, one minute at a time.**
+
+A bounded aggregation framework for Rust, Python, C# and Java, built by Gabriel Relvas and licensed under [MIT](LICENSE). It groups completed operations into immutable UTC-minute deltas. The cores have no external runtime dependencies, network calls, credentials, background threads or application-specific identities. Callers own scheduling, synchronization, serialization and transport. Development-only Node validators test the wire contract.
+
+The aggregation core is backend-agnostic. Use your own exporter/receiver; the native Vestigo counter contract is a documented integration, not a runtime dependency.
+
+## Choose your language
+
+| Language | Implementation                      | Minimum runtime | Runtime dependencies |
+| -------- | ----------------------------------- | --------------- | -------------------- |
+| Rust     | [Root crate](Cargo.toml)            | Rust 1.85       | None                 |
+| Python   | [Python SDK](sdks/python/README.md) | Python 3.10     | None                 |
+| C#       | [C# SDK](sdks/dotnet/README.md)     | .NET 8          | None                 |
+| Java     | [Java SDK](sdks/java/README.md)     | Java 17         | None                 |
+
+These are native implementations of shared [aggregation semantics](docs/SDK_SEMANTICS.md), not foreign-function bindings. All run the same portable [conformance cases](contracts/aggregation/v1/cases.tsv), plus language-specific tests. Default capacity is 256 operation-minute buckets. Synchronization remains caller-owned, including in Python: the GIL is not a guarantee for multi-step aggregation operations.
+
+Clone the repository or use a tagged GitHub source release. SDK READMEs explain local install, project reference and jar usage. Downloadable packages are available only when attached to a GitHub release. **Public source does not mean a package has been published to PyPI, crates.io, NuGet or Maven Central.** Do not install an unrelated package just because its name matches.
+
+```sh
+git clone https://github.com/gabrielrelvas/minute-counters.git
+cd minute-counters
+python -m pip install ./sdks/python
+```
+
+For Rust, a pinned source dependency can be used from your application's Cargo.toml:
+
+```toml
+[dependencies]
+minute-counters = { git = "https://github.com/gabrielrelvas/minute-counters", tag = "v0.1.0" }
+```
+
+### Python example
+
+```python
+from minute_counters import Aggregator, Outcome
+
+counters = Aggregator()
+counters.record_at("POST /files", Outcome.SUCCESS, 0, 120)
+counters.record_at("POST /files", Outcome.SUCCESS, 1, 121)
+counters.record_at("POST /files", Outcome.FAILURE, 0, 122)
+delta, = counters.finalize(180)
+assert (delta.succeeded, delta.failed, delta.warnings) == (2, 1, 1)
+```
+
+Use actual whole Unix seconds in an application; these timestamps are synthetic. Examples for C# and Java live alongside their SDKs.
+
+### Rust example
 
 ```rust
 use minute_counters::{Aggregator, Outcome};
@@ -26,6 +73,8 @@ Use fixed templates such as `GET /files/{id}`. Never use raw URLs, query strings
 
 ## Integration
 
+Optional operation timings are available through `TimedAggregator` in all four SDKs. Supply a fixed query/endpoint name and a monotonic elapsed duration in integer microseconds. Each minute exports outcome counters plus duration count, sum, minimum and maximum; derive the mean in milliseconds. These are separate from the existing counter payload and are not yet sent to Vestigo. See [timing semantics and examples](docs/TIMING_SEMANTICS.md).
+
 This repository is the primary source of the [versioned counter contract](contracts/counters/v1/README.md) for producers and the Vestigo receiver. Pin its schema, invariants and golden fixture by source revision. Run `npm ci --ignore-scripts` and `npm run test:contracts` to check structural and time conformance. Schema validation alone does not implement receiver authentication, quotas, deduplication or private-data removal.
 
 The Refugio adapter sends the deltas through Vestigo's existing `/v1/ingest/counters` contract and keeps exceptions in `/v1/ingest/events`. Counters have no individual INFO/WARN log payload. Resource context, process instance identity and HTTP authentication belong to the adapter. See [counter contract](docs/COUNTERS.md), [HTTP warning policy](docs/HTTP_POLICY.md) and the [structured logs proposal](docs/STRUCTURED_LOGS_PROPOSAL.md).
@@ -34,4 +83,6 @@ The counter representation uses delta-per-window semantics inspired by OpenTelem
 
 Run `cargo test --locked`, `cargo clippy --locked --all-targets -- -D warnings`, and `cargo run --example aggregate`. CI verifies the crate on Linux, Windows and macOS. No throughput benchmark has been established. Keeping the core dependency-free and its state bounded reduces overhead; it does not establish a performance result.
 
-Source repository: [gabrielrelvas/minute-counters](https://github.com/gabrielrelvas/minute-counters), private. Registry publishing is disabled. Refugio uses a versioned vendored snapshot with provenance so production builds need no private GitHub credential.
+Source repository: [gabrielrelvas/minute-counters](https://github.com/gabrielrelvas/minute-counters). Refugio uses a versioned vendored snapshot with provenance for reproducible production builds. The aggregation implementations do not include its private deployment adapter or runtime state.
+
+Contributions: [CONTRIBUTING.md](CONTRIBUTING.md). Security and scope: [SECURITY.md](SECURITY.md). Run each SDK's own tests and package smoke checks before release. A breaking shape or semantic change requires a deliberate compatibility/migration decision; contract v1 is not silently redefined by an SDK release.

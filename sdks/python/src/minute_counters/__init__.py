@@ -137,5 +137,64 @@ class Aggregator:
         return discarded
 
 
+MAX_DURATION_US = 86_400_000_000
+MAX_TOTAL_US = 9_007_199_254_740_991
+
+
+@dataclass(frozen=True, slots=True)
+class DurationSummary:
+    count: int
+    total_us: int
+    min_us: int
+    max_us: int
+
+    @property
+    def mean_ms(self) -> float:
+        return self.total_us / self.count / 1000
+
+
+@dataclass(frozen=True, slots=True)
+class TimedMinuteDelta:
+    counters: MinuteDelta
+    duration: DurationSummary
+
+
+class TimedAggregator:
+    """Additive timing core. The host supplies monotonic elapsed microseconds."""
+
+    def __init__(self, max_buckets=DEFAULT_MAX_BUCKETS, max_count=DEFAULT_MAX_COUNT):
+        self._counters = Aggregator(max_buckets, max_count)
+        self._durations = {}
+
+    def record_at(self, operation, outcome, warnings, duration_us, unix_seconds):
+        if type(duration_us) is not int or not 0 <= duration_us <= MAX_DURATION_US:
+            raise CounterError(ErrorCode.OVERFLOW)
+        if not _valid_operation(operation):
+            raise CounterError(ErrorCode.INVALID_OPERATION)
+        key = (_minute(unix_seconds), operation)
+        previous = self._durations.get(key)
+        total = previous.total_us if previous else 0
+        if total > MAX_TOTAL_US - duration_us:
+            raise CounterError(ErrorCode.OVERFLOW)
+        summary = DurationSummary(
+            previous.count + 1 if previous else 1, total + duration_us,
+            min(previous.min_us, duration_us) if previous else duration_us,
+            max(previous.max_us, duration_us) if previous else duration_us)
+        self._counters.record_at(operation, outcome, warnings, unix_seconds)
+        self._durations[key] = summary
+
+    def finalize(self, unix_seconds):
+        return tuple(TimedMinuteDelta(d, self._durations.pop((d.interval_start, d.operation)))
+                     for d in self._counters.finalize(unix_seconds))
+
+    def pending_buckets(self):
+        return self._counters.pending_buckets()
+
+    def discard_pending(self):
+        self._durations.clear()
+        return self._counters.discard_pending()
+
+
 __all__ = ["Aggregator", "CounterError", "ErrorCode", "MinuteDelta", "Outcome",
+           "TimedAggregator", "TimedMinuteDelta", "DurationSummary", "MAX_DURATION_US", "MAX_TOTAL_US",
            "DEFAULT_MAX_BUCKETS", "DEFAULT_MAX_COUNT", "MAX_TIMESTAMP"]

@@ -14,6 +14,8 @@ Timed and untimed instances are independent. No samples are retained, only bound
 
 ## Usage
 
+Follow the [database operation naming convention](OPERATION_NAMES.md) when timing SQL calls.
+
 Rust:
 
 ```rust

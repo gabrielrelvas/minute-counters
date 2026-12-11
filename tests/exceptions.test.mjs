@@ -6,6 +6,11 @@ const reference = JSON.parse(readFileSync(new URL('../contracts/exceptions/v1/re
 test('synthetic exception profile includes commit and bounded relative stack without changing counters', () => {
   assert.deepEqual(checkExceptionBatch(reference), { valid: true });
 });
+test('application version may be semantic while commit remains an independent source identity', () => {
+  const input = structuredClone(reference);
+  input.items[0].version = '1.2.3';
+  assert.deepEqual(checkExceptionBatch(input), { valid: true });
+});
 test('private and ambiguous diagnostic payloads fail closed', () => {
   for (const change of [
     b => b.items[0].frames[0].file = '/home/user/private.rs',
@@ -14,7 +19,7 @@ test('private and ambiguous diagnostic payloads fail closed', () => {
     b => b.items[0].frames[0].locals = { password: 'synthetic-secret' },
     b => b.items[0].headers = {},
     b => b.items[0].commit = 'not-a-commit',
-    b => b.items[0].version = 'b'.repeat(40),
+    b => delete b.items[0].commit,
     b => b.items[0].request_id = 'private-user@example.test',
     b => b.items[0].frames = Array(25).fill(b.items[0].frames[0]),
     b => b.items = Array(101).fill(b.items[0]),

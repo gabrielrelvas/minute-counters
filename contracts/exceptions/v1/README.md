@@ -2,7 +2,7 @@
 
 This is a separate producer profile, not a minute-counter record or an exception implementation in the aggregation core. It documents the existing native Vestigo event envelope (`POST /v1/ingest/events`, `{ "items": [...] }`) with stricter requirements for source-aware producers. Receiver adoption and live processing must be verified separately. No receiving service, network sender or AI invocation is implemented here. Counter wire v1 is unchanged.
 
-Use the schema, reference fixture and checker together. New Refugio production events supply the full deployed commit in both version and commit. Older producers may not meet this stricter profile. Do not add this profile's version to the existing wire envelope without receiver agreement. A 202 acknowledges ingestion only; it does not prove processing, investigation or an AI report.
+Use the schema, reference fixture and checker together. The version is an application release label (for example `1.2.3`); commit independently identifies the deployed source with a full Git SHA. Refugio currently uses that SHA in both fields as its own mapping. Older producers may not meet this stricter source-aware profile. Do not add this profile's version to the existing wire envelope without receiver agreement. A 202 acknowledges ingestion only; it does not prove processing, investigation or an AI report. Allowing semantic versions is an additive relaxation; all earlier profile payloads remain valid.
 
 ## Evidence and privacy
 

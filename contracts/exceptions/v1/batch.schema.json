@@ -28,7 +28,7 @@
         "occurred_at": { "type": "string", "format": "date-time" },
         "service": { "$ref": "#/$defs/label" },
         "environment": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "version": { "$ref": "#/$defs/commit" },
+        "version": { "$ref": "#/$defs/label" },
         "commit": { "$ref": "#/$defs/commit" },
         "instance": { "$ref": "#/$defs/uuid" },
         "operation": { "type": "string", "minLength": 1, "maxLength": 200 },

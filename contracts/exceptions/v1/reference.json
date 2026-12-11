@@ -4,7 +4,7 @@
     "occurred_at": "2026-12-10T12:00:00Z",
     "service": "example-api",
     "environment": "integration-validation",
-    "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version": "0.1.0",
     "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "instance": "10000000-0000-4000-8000-000000000002",
     "operation": "DIAGNOSTIC controlled_exception",

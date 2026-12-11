@@ -7,7 +7,7 @@ license = "MIT"
 readme = "README.md"
 keywords = ["metrics", "counters", "aggregation", "observability"]
 categories = ["data-structures"]
-include = ["src/**", "tests/*.rs", "examples/**", "contracts/aggregation/v1/cases.tsv", "/README.md", "/LICENSE", "/Cargo.toml", "/Cargo.lock", "docs/SDK_SEMANTICS.md", "docs/TIMING_SEMANTICS.md", "docs/OPERATION_NAMES.md"]
+include = ["src/**", "tests/*.rs", "examples/**", "contracts/aggregation/v1/cases.tsv", "contracts/exceptions/v1/**", "/README.md", "/LICENSE", "/Cargo.toml", "/Cargo.lock", "docs/SDK_SEMANTICS.md", "docs/TIMING_SEMANTICS.md", "docs/OPERATION_NAMES.md", "docs/TELEMETRY_SIGNALS.md"]
 description = "Bounded UTC-minute operation counters with immutable finalized deltas"
 repository = "https://github.com/gabrielrelvas/minute-counters"
 

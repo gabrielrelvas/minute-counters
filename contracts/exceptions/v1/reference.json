@@ -1,0 +1,18 @@
+{
+  "items": [{
+    "event_id": "10000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-10T12:00:00Z",
+    "service": "example-api",
+    "environment": "integration-validation",
+    "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "instance": "10000000-0000-4000-8000-000000000002",
+    "operation": "DIAGNOSTIC controlled_exception",
+    "exception_type": "ExampleControlledDiagnosticException",
+    "message": "Intentional synthetic diagnostic. Stack captured at the handled application error boundary; no dependency failure was induced.",
+    "frames": [{ "file": "src/diagnostic.rs", "function": "example::controlled_diagnostic", "line": 12, "in_app": true }],
+    "request_id": "10000000-0000-4000-8000-000000000003",
+    "handled": true,
+    "historical": true
+  }]
+}

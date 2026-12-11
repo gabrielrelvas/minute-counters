@@ -73,6 +73,8 @@ Use fixed templates such as `GET /files/{id}`. Never use raw URLs, query strings
 
 ## Integration
 
+See [telemetry signal boundaries](docs/TELEMETRY_SIGNALS.md) and the separate [exception producer profile](contracts/exceptions/v1/README.md). Exception events go directly from the host application to the receiver; they are not stored in minute counters. INFO/WARN structured-log reception remains a disabled proposal.
+
 Optional operation timings are available through `TimedAggregator` in all four SDKs. Supply a fixed query/endpoint name and a monotonic elapsed duration in integer microseconds. Each minute exports outcome counters plus duration count, sum, minimum and maximum; derive the mean in milliseconds. These are separate from the existing counter payload and are not yet sent to Vestigo. See [timing semantics and examples](docs/TIMING_SEMANTICS.md).
 
 This repository is the primary source of the [versioned counter contract](contracts/counters/v1/README.md) for producers and the Vestigo receiver. Pin its schema, invariants and golden fixture by source revision. Run `npm ci --ignore-scripts` and `npm run test:contracts` to check structural and time conformance. Schema validation alone does not implement receiver authentication, quotas, deduplication or private-data removal.
